@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ألعاب تعليمية</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🎮 ألعاب تعليمية</h1>
+    <p class="subtitle">تعلم القرآن من خلال الألعاب التفاعلية</p>
+    <div class="nav-tabs">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="surah.html">📚 السور</a>
+      <a href="lessons.html">🎓 الدروس</a>
+      <a href="games.html" class="active">🎮 الألعاب</a>
+      <a href="admin.html">⚙️ الإدارة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="memory">لعبة الذاكرة</button>
+        <button class="tab-btn" data-tab="breathing">تنفس موجه</button>
+        <button class="tab-btn" data-tab="quiz">اختبار سريع</button>
+        <button class="tab-btn" data-tab="matching">تطابق الآيات</button>
+      </div>
+
+      <!-- لعبة الذاكرة -->
+      <div id="memory" class="tab-content active">
+        <h2>🧠 لعبة الذاكرة — مطابقة الحروف العربية</h2>
+        <div class="game-card">
+          <div class="controls-row">
+            <button id="start-memory" class="primary">▶️ ابدأ اللعبة</button>
+            <button id="reset-memory" class="secondary">🔄 إعادة تعيين</button>
+          </div>
+          <div id="memory-game" style="margin-top:16px"></div>
+          <div id="memory-stats" style="text-align:center;margin-top:16px;font-size:18px">
+            <div>⏱️ الزمن: <span id="memory-timer">60</span>s</div>
+            <div>🎯 النقاط: <span id="memory-score">0</span></div>
+            <div>🔀 الحركات: <span id="memory-moves">0</span></div>
+          </div>
+          <div id="memory-message" style="text-align:center;margin-top:12px;font-weight:600;color:#1b6ca8"></div>
+        </div>
+      </div>
+
+      <!-- لعبة التنفس الموجه -->
+      <div id="breathing" class="tab-content">
+        <h2>🧘 تنفس موجه للاسترخاء</h2>
+        <div class="game-card">
+          <p style="text-align:center;margin-bottom:16px">تنفس بانتظام واتبع الدائرة أثناء توسعها وانكماشها</p>
+          <div id="breathing-circle" style="width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#1b6ca8,#0f4c7a);margin:20px auto;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;animation:breathe 8s infinite">
+            <span class="breathing-text">تنفس</span>
+          </div>
+          <div style="text-align:center;margin-top:16px">
+            <button id="start-breathing" class="primary">▶️ ابدأ</button>
+            <button id="stop-breathing" class="secondary" style="display:none">⏹️ توقف</button>
+          </div>
+          <div style="text-align:center;margin-top:12px;color:#666">
+            <p>💡 تنفس ببطء: 4 ثوان شهيق — 4 ثوان زفير</p>
+          </div>
+        </div>
+
+        <style>
+          @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 1; }
+          }
+        </style>
+      </div>
+
+      <!-- اختبار سريع -->
+      <div id="quiz" class="tab-content">
+        <h2>❓ اختبار سريع عن التجويد</h2>
+        <div class="game-card" id="quiz-container">
+          <div class="controls-row">
+            <button id="start-quiz" class="primary">▶️ ابدأ الاختبار</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- تطابق الآيات -->
+      <div id="matching" class="tab-content">
+        <h2>🎯 تطابق السور مع معلوماتها</h2>
+        <div class="game-card" id="matching-game">
+          <div class="controls-row">
+            <button id="start-matching" class="primary">▶️ ابدأ اللعبة</button>
+            <button id="reset-matching" class="secondary">🔄 إعادة تعيين</button>
+          </div>
+          <div id="matching-content" style="margin-top:16px"></div>
+          <div id="matching-score" style="text-align:center;margin-top:12px;font-size:18px;font-weight:600"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 تعلم من خلال اللعب والتفاعل</p>
+    <a href="index.html">← العودة للرئيسية</a>
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const tabName = this.dataset.tab;
+        
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        
+        this.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+      });
+    });
+
+    // لعبة الذاكرة
+    const symbols = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د'];
+    let memoryState = { started: false, timeLeft: 60, moves: 0, score: 0, matches: 0 };
+    let firstCard = null, secondCard = null, lockCards = false;
+
+    document.getElementById('start-memory').addEventListener('click', () => {
+      if (memoryState.started) return;
+      memoryState.started = true;
+      memoryState.timeLeft = 60;
+      memoryState.moves = 0;
+      memoryState.score = 0;
+      memoryState.matches = 0;
+
+      const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('memory-game');
+      grid.innerHTML = '';
+      grid.style.display = 'grid';
+      grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+      grid.style.gap = '10px';
+
+      deck.forEach((symbol, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.symbol = symbol;
+        card.dataset.index = i;
+        card.textContent = '';
+        card.addEventListener('click', flipCard);
+        grid.appendChild(card);
+      });
+
+      const timer = setInterval(() => {
+        memoryState.timeLeft--;
+        document.getElementById('memory-timer').textContent = memoryState.timeLeft;
+        if (memoryState.timeLeft <= 0) {
+          clearInterval(timer);
+          endMemoryGame(false);
+        }
+      }, 1000);
+
+      document.getElementById('start-memory').disabled = true;
+    });
+
+    document.getElementById('reset-memory').addEventListener('click', () => {
+      document.getElementById('memory-game').innerHTML = '';
+      memoryState = { started: false, timeLeft: 60, moves: 0, score: 0, matches: 0 };
+      document.getElementById('memory-timer').textContent = '60';
+      document.getElementById('memory-score').textContent = '0';
+      document.getElementById('memory-moves').textContent = '0';
+      document.getElementById('memory-message').textContent = '';
+      document.getElementById('start-memory').disabled = false;
+    });
+
+    function flipCard(e) {
+      if (!memoryState.started || lockCards) return;
+      const card = e.target;
+      if (card.classList.contains('flipped')) return;
+
+      card.classList.add('flipped');
+      card.textContent = card.dataset.symbol;
+      memoryState.moves++;
+      document.getElementById('memory-moves').textContent = memoryState.moves;
+
+      if (!firstCard) {
+        firstCard = card;
+      } else {
+        secondCard = card;
+        lockCards = true;
+
+        if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+          firstCard.classList.add('matched');
+          secondCard.classList.add('matched');
+          memoryState.matches++;
+          memoryState.score += 10;
+          document.getElementById('memory-score').textContent = memoryState.score;
+
+          if (memoryState.matches === symbols.length) {
+            endMemoryGame(true);
+          }
+
+          firstCard = null;
+          secondCard = null;
+          lockCards = false;
+        } else {
+          setTimeout(() => {
+            firstCard.classList.remove('flipped');
+            secondCard.classList.remove('flipped');
+            firstCard.textContent = '';
+            secondCard.textContent = '';
+            firstCard = null;
+            secondCard = null;
+            lockCards = false;
+          }, 1000);
+        }
+      }
+    }
+
+    function endMemoryGame(won) {
+      memoryState.started = false;
+      const msg = won ? '🎉 مبروك! لقد فزت!' : '⏰ انتهى الوقت!';
+      document.getElementById('memory-message').textContent = msg;
+      document.getElementById('start-memory').disabled = false;
+    }
+
+    // لعبة اختبار سريع
+    const quizQuestions = [
+      {
+        question: 'كم عدد سور القرآن الكريم؟',
+        options: ['110', '114', '120', '125'],
+        answer: 1
+      },
+      {
+        question: 'أطول سورة في القرآن هي سورة:',
+        options: ['البقرة', 'آل عمران', 'النساء', 'الأعراف'],
+        answer: 0
+      },
+      {
+        question: 'أقصر سورة في القرآن هي:',
+        options: ['الفاتحة', 'الكوثر', 'الإخلاص', 'الفيل'],
+        answer: 1
+      },
+      {
+        question: 'عدد آيات سورة الفاتحة:',
+        options: ['5', '7', '9', '11'],
+        answer: 1
+      },
+      {
+        question: 'كم عدد آيات القرآن الكريم تقريباً:',
+        options: ['6000', '6236', '7000', '8000'],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let quizScore = 0;
+
+    document.getElementById('start-quiz').addEventListener('click', startQuiz);
+
+    function startQuiz() {
+      currentQuestion = 0;
+      quizScore = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (currentQuestion >= quizQuestions.length) {
+        showQuizResult();
+        return;
+      }
+
+      const q = quizQuestions[currentQuestion];
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = `
+        <div class="quiz" style="margin-bottom:16px">
+          <div class="quiz-question">سؤال ${currentQuestion + 1}/${quizQuestions.length}: ${q.question}</div>
+          <div class="quiz-options" id="options-container"></div>
+        </div>
+      `;
+
+      const optionsContainer = document.getElementById('options-container');
+      q.options.forEach((option, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = option;
+        btn.addEventListener('click', () => selectAnswer(i, q.answer));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selected, correct) {
+      if (selected === correct) {
+        quizScore++;
+      }
+      currentQuestion++;
+      setTimeout(showQuestion, 500);
+    }
+
+    function showQuizResult() {
+      const score = Math.round((quizScore / quizQuestions.length) * 100);
+      const container = document.getElementById('quiz-container');
+      let message = score >= 80 ? '🎉 ممتاز!' : score >= 60 ? '👍 جيد!' : '💪 حاول مرة أخرى';
+      
+      container.innerHTML = `
+        <div style="text-align:center">
+          <h3>${message}</h3>
+          <p style="font-size:24px;margin:16px 0">حصلت على <strong>${quizScore}</strong> من <strong>${quizQuestions.length}</strong></p>
+          <p style="font-size:18px;color:#1b6ca8">${score}%</p>
+          <button class="primary" onclick="startQuiz()" style="margin-top:16px">🔄 حاول مرة أخرى</button>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

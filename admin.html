@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>لوحة الإدارة</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    textarea{width:100%;min-height:200px;font-family:'Courier New',monospace;padding:12px;border:2px solid #e0e0e0;border-radius:6px}
+    textarea:focus{border-color:#1b6ca8;outline:none}
+    .admin-buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .reciter-item{background:#f8fbff;padding:12px;border-radius:6px;margin:8px 0;border-left:4px solid #1b6ca8}
+    .reciter-item strong{display:block;margin-bottom:4px}
+    .reciter-item small{color:#666;display:block}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>⚙️ لوحة الإدارة</h1>
+    <p class="subtitle">إدارة المحتوى والقرّاء والدروس</p>
+    <div class="nav-tabs">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="surah.html">📚 السور</a>
+      <a href="lessons.html">🎓 الدروس</a>
+      <a href="games.html">🎮 الألعاب</a>
+      <a href="admin.html" class="active">⚙️ الإدارة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="reciters">🔊 القرّاء</button>
+        <button class="tab-btn" data-tab="lessons">📚 الدروس</button>
+        <button class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
+        <button class="tab-btn" data-tab="backup">💾 النسخ الاحتياطي</button>
+      </div>
+
+      <!-- إدارة القرّاء -->
+      <div id="reciters" class="tab-content active">
+        <h2>إدارة القرّاء</h2>
+        <p>قم بتحرير بيانات القرّاء أدناه. يتم الحفظ في التخزين المحلي (LocalStorage).</p>
+        
+        <div class="admin-section">
+          <h3>📝 محرر JSON للقرّاء</h3>
+          <textarea id="reciters-json" placeholder="البيانات بصيغة JSON..."></textarea>
+          <div class="admin-buttons">
+            <button id="save-reciters" class="primary">💾 حفظ التغييرات</button>
+            <button id="reset-reciters" class="secondary">🔄 إعادة تعيين</button>
+            <button id="format-reciters" class="secondary">✨ تنسيق JSON</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>✅ القرّاء الصالحة (من الفحص)</h3>
+          <p>قائمة القرّاء الذين تم التحقق من روابطهم الصوتية:</p>
+          <div id="valid-reciters-list" style="max-height:300px;overflow-y:auto">جارٍ التحميل...</div>
+          <div class="admin-buttons">
+            <button id="apply-valid" class="primary">✓ تطبيق القائمة الصالحة</button>
+            <a href="data/reciters_valid.json" download class="primary" style="padding:10px 16px;text-decoration:none;border-radius:6px;display:inline-block;color:white;background:#1b6ca8">📥 تحميل JSON</a>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>📊 معلومات</h3>
+          <div id="reciters-info" style="padding:12px;background:#f8fbff;border-radius:6px">جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- إدارة الدروس -->
+      <div id="lessons" class="tab-content">
+        <h2>إدارة دروس التجويد</h2>
+        
+        <div class="admin-section">
+          <h3>📝 محرر المحتوى (Markdown)</h3>
+          <textarea id="lessons-md" placeholder="محتوى الدروس بصيغة Markdown..."></textarea>
+          <div class="admin-buttons">
+            <button id="save-lessons" class="primary">💾 حفظ الدروس</button>
+            <button id="reset-lessons" class="secondary">🔄 إعادة تعيين</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>💡 نصائح</h3>
+          <ul>
+            <li>استخدم Markdown لتنسيق النصوص</li>
+            <li>انسخ محتوى الدروس من ملف content/lessons.md</li>
+            <li>يتم حفظ التعديلات في LocalStorage محلياً فقط</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- الإعدادات -->
+      <div id="settings" class="tab-content">
+        <h2>⚙️ إعدادات الموقع</h2>
+        
+        <div class="admin-section">
+          <h3>🎨 المظهر والأداء</h3>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="dark-mode" /> تفعيل الوضع الليلي
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="auto-play" /> التشغيل التلقائي للآيات
+            </label>
+          </div>
+          <div class="form-group">
+            <label>جودة الصوت المفضلة:</label>
+            <select id="audio-quality">
+              <option value="128">128 كبيت (وضوح عالي)</option>
+              <option value="64" selected>64 كبيت (متوازن)</option>
+              <option value="40">40 كبيت (حفظ بيانات)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>📊 إحصائيات الاستخدام</h3>
+          <div style="padding:12px;background:#f8fbff;border-radius:6px">
+            <p>📖 آخر سورة تم قراءتها: <span id="last-surah">لم يتم التحديد</span></p>
+            <p>🔊 آخر قارئ مستخدم: <span id="last-reciter">لم يتم التحديد</span></p>
+            <p>⏱️ وقت الاستخدام اليومي: <span id="usage-time">-</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- النسخ الاحتياطي -->
+      <div id="backup" class="tab-content">
+        <h2>💾 النسخ الاحتياطي والمزامنة</h2>
+        
+        <div class="admin-section">
+          <h3>📥 إنشاء نسخة احتياطية</h3>
+          <p>قم بتحميل جميع بيانات محلك الشخصية كملف JSON:</p>
+          <button id="download-backup" class="primary">⬇️ تحميل النسخة الاحتياطية</button>
+        </div>
+
+        <div class="admin-section">
+          <h3>📤 استعادة من نسخة احتياطية</h3>
+          <div class="form-group">
+            <label>اختر ملف النسخة الاحتياطية:</label>
+            <input type="file" id="restore-file" accept=".json" />
+          </div>
+          <button id="restore-backup" class="primary">⬆️ استعادة البيانات</button>
+        </div>
+
+        <div class="admin-section">
+          <h3>🗑️ حذف البيانات</h3>
+          <p>⚠️ حذر: هذا الإجراء لا يمكن عكسه!</p>
+          <button id="clear-local" class="danger">🗑️ حذف جميع البيانات المحلية</button>
+        </div>
+
+        <div class="admin-section">
+          <h3>📊 حجم التخزين</h3>
+          <div style="padding:12px;background:#f8fbff;border-radius:6px">
+            <p id="storage-info">جاري الحساب...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>نسخة 1.0 | جميع البيانات محفوظة محلياً على جهازك</p>
+    <a href="index.html">← العودة للرئيسية</a>
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const tabName = this.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+      });
+    });
+
+    // Load defaults
+    async function loadDefaults(){
+      try {
+        const baseReciters = await fetch('data/reciters.json').then(r=>r.text());
+        const baseLessons = await fetch('content/lessons.md').then(r=>r.text());
+        return {baseReciters, baseLessons};
+      } catch(e) {
+        return {baseReciters: '[]', baseLessons: ''};
+      }
+    }
+
+    (async ()=>{
+      const def = await loadDefaults();
+      const rArea = document.getElementById('reciters-json');
+      const lArea = document.getElementById('lessons-md');
+      const storedR = localStorage.getItem('reciters_json');
+      const storedL = localStorage.getItem('lessons_md');
+      
+      rArea.value = storedR || def.baseReciters;
+      lArea.value = storedL || def.baseLessons;
+
+      // Save reciters
+      document.getElementById('save-reciters').onclick = ()=>{
+        try {
+          JSON.parse(rArea.value);
+          localStorage.setItem('reciters_json', rArea.value);
+          alert('✅ تم حفظ بيانات القرّاء بنجاح');
+          updateReciterInfo();
+        } catch(e) {
+          alert('❌ JSON غير صالح: ' + e.message);
+        }
+      }
+
+      document.getElementById('reset-reciters').onclick = ()=>{
+        if(confirm('هل تريد حقاً الرجوع للبيانات الأصلية؟')) {
+          localStorage.removeItem('reciters_json');
+          rArea.value = def.baseReciters;
+          alert('✅ تم إعادة تعيين البيانات');
+        }
+      }
+
+      document.getElementById('format-reciters').onclick = ()=>{
+        try {
+          const parsed = JSON.parse(rArea.value);
+          rArea.value = JSON.stringify(parsed, null, 2);
+          alert('✅ تم تنسيق JSON');
+        } catch(e) {
+          alert('❌ JSON غير صالح');
+        }
+      }
+
+      // Save lessons
+      document.getElementById('save-lessons').onclick = ()=>{
+        localStorage.setItem('lessons_md', lArea.value);
+        alert('✅ تم حفظ الدروس بنجاح');
+      }
+
+      document.getElementById('reset-lessons').onclick = ()=>{
+        if(confirm('هل تريد حقاً الرجوع للمحتوى الأصلي؟')) {
+          localStorage.removeItem('lessons_md');
+          lArea.value = def.baseLessons;
+          alert('✅ تم إعادة تعيين المحتوى');
+        }
+      }
+
+      // Load valid reciters
+      try {
+        const validTxt = await fetch('data/reciters_valid.json').then(r=>r.text());
+        const valid = JSON.parse(validTxt || '[]');
+        const validHolder = document.getElementById('valid-reciters-list');
+        if(valid.length === 0) {
+          validHolder.innerHTML = '<p style="color:#666">لا توجد قوائم صالحة محملة بعد.</p>';
+        } else {
+          validHolder.innerHTML = valid.map(v=>`<div class="reciter-item"><strong>${v.displayName}</strong><small>${v.url}</small></div>`).join('');
+        }
+
+        document.getElementById('apply-valid').onclick = ()=>{
+          const reciters = valid.map(v=>({
+            id: v.id || v.displayName.replace(/\s+/g,'_'),
+            displayName: v.displayName,
+            audioPattern: v.url.replace('/001001.mp3', '/{surah_padded}{ayah_padded}.mp3'),
+            sampleTestUrl: v.url
+          }));
+          localStorage.setItem('reciters_json', JSON.stringify(reciters, null, 2));
+          rArea.value = JSON.stringify(reciters, null, 2);
+          alert('✅ تم تطبيق القائمة الصالحة');
+          updateReciterInfo();
+        }
+      } catch(e) {
+        document.getElementById('valid-reciters-list').innerHTML = '<p style="color:#f44336">❌ خطأ في الوصول للقائمة</p>';
+      }
+
+      // Update reciter info
+      function updateReciterInfo() {
+        try {
+          const reciters = JSON.parse(rArea.value);
+          const info = document.getElementById('reciters-info');
+          info.innerHTML = `
+            <p><strong>عدد القرّاء:</strong> ${reciters.length}</p>
+            <p><strong>آخر تحديث:</strong> ${new Date().toLocaleString('ar-SA')}</p>
+            <p><strong>حالة البيانات:</strong> محفوظة محلياً</p>
+          `;
+        } catch(e) {}
+      }
+      updateReciterInfo();
+
+      // Settings
+      document.getElementById('audio-quality').value = localStorage.getItem('audioQuality') || '64';
+      document.getElementById('audio-quality').addEventListener('change', function() {
+        localStorage.setItem('audioQuality', this.value);
+      });
+
+      // Storage info
+      function updateStorageInfo() {
+        let size = 0;
+        for(let key in localStorage) {
+          if(localStorage.hasOwnProperty(key)) {
+            size += localStorage[key].length + key.length;
+          }
+        }
+        const sizeKB = (size / 1024).toFixed(2);
+        document.getElementById('storage-info').innerHTML = `<p>💾 التخزين المستخدم: <strong>${sizeKB} KB</strong> من 5 MB المتاح</p>`;
+      }
+      updateStorageInfo();
+
+      // Backup
+      document.getElementById('download-backup').onclick = ()=>{
+        const backup = {
+          reciters: localStorage.getItem('reciters_json'),
+          lessons: localStorage.getItem('lessons_md'),
+          settings: {
+            audioQuality: localStorage.getItem('audioQuality'),
+            darkMode: localStorage.getItem('darkMode')
+          },
+          timestamp: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'quran-backup-' + Date.now() + '.json';
+        a.click();
+      }
+
+      document.getElementById('restore-backup').onclick = ()=>{
+        const fileInput = document.getElementById('restore-file');
+        if(!fileInput.files[0]) {
+          alert('❌ اختر ملف أولاً');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e)=>{
+          try {
+            const backup = JSON.parse(e.target.result);
+            if(backup.reciters) localStorage.setItem('reciters_json', backup.reciters);
+            if(backup.lessons) localStorage.setItem('lessons_md', backup.lessons);
+            if(backup.settings) {
+              if(backup.settings.audioQuality) localStorage.setItem('audioQuality', backup.settings.audioQuality);
+            }
+            alert('✅ تم استعادة البيانات بنجاح');
+            location.reload();
+          } catch(e) {
+            alert('❌ الملف غير صالح: ' + e.message);
+          }
+        }
+        reader.readAsText(fileInput.files[0]);
+      }
+
+      document.getElementById('clear-local').onclick = ()=>{
+        if(confirm('⚠️ حذر: سيتم حذف جميع البيانات المحلية. هل أنت متأكد؟')) {
+          if(confirm('حذر نهائي: هذا لا يمكن العودة عنه!')) {
+            localStorage.clear();
+            alert('✅ تم حذف جميع البيانات');
+            location.reload();
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

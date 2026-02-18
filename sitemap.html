@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>خريطة الموقع</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .sitemap-section { margin: 24px 0; }
+    .sitemap-section h2 { color: #1b6ca8; border-bottom: 2px solid #1b6ca8; padding-bottom: 8px; }
+    .sitemap-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sitemap-link { background: #f8fbff; padding: 12px; border-radius: 6px; border-left: 3px solid #1b6ca8; }
+    .sitemap-link a { color: #1b6ca8; text-decoration: none; font-weight: 500; }
+    .sitemap-link a:hover { text-decoration: underline; }
+    .sitemap-description { font-size: 0.9rem; color: #666; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>🗺️ خريطة الموقع</h1>
+    <p class="subtitle">تصفح جميع صفحات الموقع بسهولة</p>
+    <div class="nav-tabs">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="surah.html">📚 السور</a>
+      <a href="lessons.html">🎓 الدروس</a>
+      <a href="games.html">🎮 الألعاب</a>
+      <a href="admin.html">⚙️ الإدارة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sitemap-section">
+      <h2>📖 صفحات رئيسية</h2>
+      <div class="sitemap-links">
+        <div class="sitemap-link">
+          <a href="index.html">🏠 الرئيسية</a>
+          <div class="sitemap-description">صفحة البداية وقائمة جميع السور</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="surah.html">📚 مثال: سورة الفاتحة</a>
+          <div class="sitemap-description">عرض وتشغيل أي سورة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sitemap-section">
+      <h2>🎓 التعليم والتعلم</h2>
+      <div class="sitemap-links">
+        <div class="sitemap-link">
+          <a href="lessons.html">🎓 دروس التجويد</a>
+          <div class="sitemap-description">شروحات مفصلة لقواعد التجويد</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="lessons.html#basics">📖 المقدمات</a>
+          <div class="sitemap-description">مقدمة عن التجويد ومخارج الحروف</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="lessons.html#noon">1️⃣ النون والتنوين</a>
+          <div class="sitemap-description">الإظهار والإدغام والإخفاء</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="lessons.html#meem">🏠 الميم الساكنة</a>
+          <div class="sitemap-description">أحكام الميم الشفوية</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="lessons.html#madd">📏 أحكام المد</a>
+          <div class="sitemap-description">أنواع المد المختلفة</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="lessons.html#special">⚖️ أحكام خاصة</a>
+          <div class="sitemap-description">قواعد تفصيلية إضافية</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sitemap-section">
+      <h2>🎮 الألعاب التعليمية</h2>
+      <div class="sitemap-links">
+        <div class="sitemap-link">
+          <a href="games.html">🎮 الألعاب</a>
+          <div class="sitemap-description">جميع الألعاب التفاعلية</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="games.html?tab=memory">🧠 لعبة الذاكرة</a>
+          <div class="sitemap-description">مطابقة الحروف العربية</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="games.html?tab=breathing">🧘 تنفس موجه</a>
+          <div class="sitemap-description">تمرين استرخاء</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="games.html?tab=quiz">❓ اختبار سريع</a>
+          <div class="sitemap-description">أسئلة عن القرآن والتجويد</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="games.html?tab=matching">🎯 تطابق السور</a>
+          <div class="sitemap-description">ربط السور بمعلوماتها</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sitemap-section">
+      <h2>⚙️ الإدارة والإعدادات</h2>
+      <div class="sitemap-links">
+        <div class="sitemap-link">
+          <a href="admin.html">⚙️ لوحة الإدارة</a>
+          <div class="sitemap-description">إدارة المحتوى والقرّاء</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="admin.html?tab=reciters">🔊 إدارة القرّاء</a>
+          <div class="sitemap-description">تحرير بيانات والقرّاء</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="admin.html?tab=lessons">📚 إدارة الدروس</a>
+          <div class="sitemap-description">تعديل محتوى الدروس</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="admin.html?tab=settings">⚙️ الإعدادات</a>
+          <div class="sitemap-description">تخصيص الموقع</div>
+        </div>
+        <div class="sitemap-link">
+          <a href="admin.html?tab=backup">💾 النسخ الاحتياطي</a>
+          <div class="sitemap-description">حفظ واستعادة البيانات</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sitemap-section">
+      <h2>📊 البيانات والمعلومات</h2>
+      <div style="background: #f8fbff; padding: 16px; border-radius: 8px;">
+        <h3>مصادر البيانات</h3>
+        <ul>
+          <li><strong>القرآن والآيات:</strong> <a href="https://alquran.cloud/api" target="_blank">AlQuran.Cloud API</a></li>
+          <li><strong>الصوتيات:</strong> <a href="https://everyayah.com" target="_blank">EveryAyah.com</a></li>
+          <li><strong>عدد السور:</strong> 114 سورة</li>
+          <li><strong>عدد القرّاء:</strong> 20+ قارئ متاح</li>
+          <li><strong>عدد الدروس:</strong> 10 دروس رئيسية</li>
+          <li><strong>عدد الأسئلة:</strong> 10 أسئلة اختبار</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sitemap-section">
+      <h2>💡 نصائح الاستخدام</h2>
+      <div style="background: #fff3e0; padding: 16px; border-radius: 8px; border-left: 4px solid #ff9800;">
+        <ul>
+          <li>📖 استخدم البحث في الرئيسية للعثور على أي سورة بسرعة</li>
+          <li>🔊 جرب القرّاء المختلفين واختر المفضل لدي</li>
+          <li>🎓 اطلع على دروس التجويد قبل الاستماع للقرآن</li>
+          <li>🎮 العب الألعاب لاختبار معلوماتك وتحسينها</li>
+          <li>⚙️ استخدم لوحة الإدارة لحفظ تفضيلاتك</li>
+          <li>💾 قم بإنشاء نسخة احتياطية من بيانات محلية مهمة</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>هذه الصفحة تساعدك على الملاحة في جميع أنحاء الموقع</p>
+    <a href="index.html">← العودة للرئيسية</a>
+  </footer>
+
+  <script>
+    // تفعيل التنقل من خلال query params
+    const params = new URLSearchParams(window.location.search);
+    const tabName = params.get('tab');
+    if(tabName && location.pathname.endsWith('lessons.html')) {
+      window.location.href = `lessons.html#${tabName}`;
+    }
+  </script>
+</body>
+</html>
